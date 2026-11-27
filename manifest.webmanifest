@@ -1,0 +1,25 @@
+{
+  "name": "Shadowing Studio — シャドーイング練習",
+  "short_name": "Shadowing",
+  "description": "手元の音源で、区間リピートと苦手なフレーズの復習を。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#153d44",
+  "background_color": "#f4f7f8",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

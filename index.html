@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#174e51">
+    <meta name="description" content="短い区間を繰り返し、苦手なところを自分のペースで練習するシャドーイングプレーヤー。">
+    <title>Shadowing Studio — 声に出す。その先へ。</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#practice">練習画面へ移動</a>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand" aria-label="Shadowing Studio">
+          <img src="./icon.svg" alt="" width="42" height="42">
+          <div><span class="brand-name">Shadowing <strong>Studio</strong></span><span class="brand-caption">声を重ねて、少しずつ。</span></div>
+        </div>
+        <span class="privacy-badge"><span class="privacy-dot" aria-hidden="true"></span>音源はこの端末内で処理</span>
+      </header>
+
+      <div class="page-heading">
+        <div><p class="eyebrow">いつもの音源を、今日の練習に。</p><h1>声に出す。その先へ。</h1></div>
+        <p class="page-description">短く区切る。繰り返す。<br>苦手なところを、ひとつずつ。</p>
+      </div>
+
+      <main class="workspace" id="practice">
+        <div class="practice-column">
+          <section class="card player-card" aria-labelledby="player-heading">
+            <div class="section-heading"><h2 id="player-heading">音源を聴く</h2><span class="section-hint">自分のペースで</span></div>
+            <div id="drop-zone" class="drop-zone">
+              <div class="upload-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></div>
+              <div class="drop-copy"><strong>練習したい音源を追加</strong><span>ここにドラッグ＆ドロップ</span></div>
+              <label class="button button-secondary file-button" for="audio-file">ファイルを選ぶ</label>
+              <input id="audio-file" class="visually-hidden" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac">
+            </div>
+
+            <div class="library-row"><label class="visually-hidden" for="library">保存した音源</label><select id="library" disabled data-needs-audio><option value="">音源を選択</option></select><button id="delete-track" class="button button-quiet compact-button" type="button" disabled data-needs-audio aria-label="選択中の音源を削除">削除</button></div>
+            <div class="track-heading"><h3 id="track-title">あなたの音源で、練習をはじめよう。</h3><p id="track-meta">MP3・M4A・WAVなどの音声ファイルに対応</p></div>
+            <audio id="audio" preload="metadata" playsinline></audio>
+            <div class="waveform-wrap"><canvas id="waveform" width="1000" height="176" aria-label="音声の波形"></canvas><div class="waveform-baseline" aria-hidden="true"></div></div>
+            <label class="visually-hidden" for="seek">再生位置</label><input id="seek" class="seek-slider" type="range" min="0" max="100" step=".01" value="0" aria-label="再生位置" disabled data-needs-audio>
+            <div class="time-row"><span id="current-time">0:00</span><span id="total-time">0:00</span></div>
+
+            <div class="transport">
+              <div class="transport-spacer" aria-hidden="true"></div>
+              <div class="transport-buttons">
+                <button id="back" class="button button-round jump-button" type="button" disabled data-needs-audio aria-label="5秒戻る"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/><path d="M14 8.5h-4v3h2.1a2 2 0 1 1-1.8 3"/></svg><span>5秒</span></button>
+                <button id="play" class="button button-primary play-button" type="button" disabled data-needs-audio>再生</button>
+                <button id="forward" class="button button-round jump-button" type="button" disabled data-needs-audio aria-label="5秒進む"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/><path d="M14 8.5h-4v3h2.1a2 2 0 1 1-1.8 3"/></svg><span>5秒</span></button>
+              </div>
+              <div class="speed-control"><label for="speed">再生速度</label><select id="speed"><option value="0.5">0.5×</option><option value="0.65">0.65×</option><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></div>
+            </div>
+            <div class="save-moment"><button id="save-clip" class="button button-highlight" type="button" disabled data-needs-audio><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4V4Z"/><path d="M9 9h6m-3-3v6"/></svg>今のところ苦手</button><label class="lookback-label" for="clip-lookback">直前<select id="clip-lookback"><option value="5">5秒</option><option value="8" selected>8秒</option><option value="12">12秒</option><option value="20">20秒</option></select>を保存</label></div>
+          </section>
+
+          <section class="card loop-card" aria-labelledby="loop-heading">
+            <div class="section-heading"><h2 id="loop-heading">短く区切って練習</h2><label class="switch-label"><input id="loop-toggle" type="checkbox" checked disabled data-needs-audio><span class="switch" aria-hidden="true"></span><span>リピート</span></label></div>
+            <div class="loop-points">
+              <div class="loop-point"><div class="point-title"><span class="point-letter">A</span><label for="loop-start">開始位置</label></div><div class="point-input-row"><input id="loop-start" type="number" min="0" step="0.1" value="0" disabled data-needs-audio><span class="input-unit">秒</span><button id="set-a" class="button button-secondary" type="button" disabled data-needs-audio>今の位置</button></div></div>
+              <span class="loop-connector" aria-hidden="true">→</span>
+              <div class="loop-point"><div class="point-title"><span class="point-letter">B</span><label for="loop-end">終了位置</label></div><div class="point-input-row"><input id="loop-end" type="number" min="0" step="0.1" value="0" disabled data-needs-audio><span class="input-unit">秒</span><button id="set-b" class="button button-secondary" type="button" disabled data-needs-audio>今の位置</button></div></div>
+            </div>
+            <div class="loop-footer"><label for="gap">繰り返す前の間隔<select id="gap"><option value="0">なし</option><option value="1">1秒</option><option value="2" selected>2秒</option><option value="3">3秒</option></select></label><span class="repeat-stat">繰り返し <strong id="repeat-count">0</strong> 回</span><button id="reset-loop" class="button button-quiet" type="button" disabled data-needs-audio>区間をリセット</button></div>
+          </section>
+
+          <section class="card subtitle-card" aria-labelledby="subtitle-heading">
+            <div class="section-heading"><h2 id="subtitle-heading">文字をヒントに</h2><div class="subtitle-mode"><label class="visually-hidden" for="subtitle-mode">字幕の表示方法</label><select id="subtitle-mode"><option value="full">全文表示</option><option value="hint">ヒントだけ</option><option value="hidden">表示しない</option></select></div></div>
+            <div id="subtitle-display" class="subtitle-display"><span class="subtitle-placeholder">字幕やテキストを追加すると、ここに表示されます。</span></div>
+            <details class="transcript-details"><summary>字幕・テキストを追加する<span class="details-plus" aria-hidden="true">＋</span></summary><div class="transcript-body"><div class="transcript-actions"><label class="button button-secondary file-button" for="subtitle-file">字幕ファイルを選ぶ</label><input id="subtitle-file" class="visually-hidden" type="file" accept=".srt,.vtt,.txt"><span class="muted">SRT・VTT・TXT</span></div><label class="visually-hidden" for="transcript">練習用のテキスト</label><textarea id="transcript" rows="5" placeholder="字幕ファイルまたはテキストを追加"></textarea><div class="transcript-bottom"><p>時間付きの字幕は、音声に合わせて切り替わります。</p><button id="clear-transcript" class="button button-quiet" type="button">クリア</button></div></div></details>
+          </section>
+        </div>
+
+        <aside class="review-column" aria-labelledby="review-heading">
+          <section class="card review-card"><div class="section-heading"><h2 id="review-heading">もう一度、ここから。</h2><span id="clip-count" class="count-badge">0</span></div><p class="review-intro">保存した苦手な区間を、<br>あなた専用の練習リストに。</p><div class="review-controls"><button id="review-all" class="button button-secondary" type="button" disabled data-needs-audio><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z"/><path d="M4 5v14"/></svg>まとめて復習</button><button id="stop-review" class="button button-quiet" type="button" hidden>復習を終了</button></div><div id="clips" class="clips"><div class="empty-state"><div class="empty-illustration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><strong>気になった瞬間を、残そう。</strong><p>練習中に「今のところ苦手」を押すと、直前の区間をここに保存できます。</p></div></div><div class="review-tip"><span class="tip-icon" aria-hidden="true">↗</span><p>一度で言えなくても大丈夫。<br>短い区間から、繰り返してみよう。</p></div></section>
+          <details id="help" class="help-card"><summary>練習のヒント<span class="details-plus" aria-hidden="true">＋</span></summary><div class="help-body"><ol><li><strong>まずは聴く</strong><p>音源を選び、内容と音の流れを確かめます。</p></li><li><strong>短い区間を繰り返す</strong><p>A・Bで区間を決め、音声を少し遅れて追いかけます。難しければ速度を下げてみましょう。</p></li><li><strong>苦手なところを残す</strong><p>気になった箇所を保存して、あとからまとめて練習できます。</p></li></ol><p class="help-note">音源や字幕は、自分で用意したファイルを使います。イヤホンでの練習もおすすめです。</p></div></details>
+        </aside>
+      </main>
+
+      <div id="status" class="status-line" role="status" aria-live="polite">音源を追加すると、練習を始められます。</div>
+      <footer class="app-footer"><div class="storage-info"><span class="storage-dot" aria-hidden="true"></span><div><p id="storage-note">保存はこのブラウザ内。端末間同期なし。</p><span>大切な練習記録は、バックアップしておきましょう。</span></div></div><div class="backup-actions"><button id="export-data" class="button button-quiet" type="button">記録を書き出す</button><label class="button button-quiet file-button" for="import-data">記録を読み込む</label><input id="import-data" class="visually-hidden" type="file" accept=".json,application/json"></div></footer>
+    </div>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
